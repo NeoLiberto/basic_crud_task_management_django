@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description">
+        <meta name="keywords">
+        <title>Document</title>
+        <link rel="stylesheet" href="{% static 'task/css/add_task.css' %}">
+    </head>
+    <body>
+        <div class="container">
+            <div class="form">
+                <form action="{% url 'task_update' task.id %}"
+                      method="post"
+                      class="my_form">
+                    {% csrf_token %}
+                    <label for="name">Nom</label>
+                    <input type="text"
+                           placeholder="Nom de la tâche"
+                           name="name"
+                           id="name"
+                           value="{{ task.name }}">
+                    <label for="date">Date</label>
+                    <input type="date" id="date" name="date" value="{{ task.date }}">
+                    <div class="btn-container">
+                        <button class="btn btn-primary" type="submit">
+                            <a href="{% url 'task_list' %}">Annuler</a>
+                        </button>
+                        <button class="btn" type="submit">Ajouter</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </body>
+</html>

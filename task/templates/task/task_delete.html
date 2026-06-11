@@ -1,0 +1,8 @@
+<form action="{% url 'task_delete' task.id %}" method="post">
+    {% csrf_token %}
+    <h2>Vous le vous supprimer la tâche {{ task.name }} ?</h2>
+    <button type="submit">
+        <i class="fa-solid fa-trash">Confirmer</i>
+    </button>
+    <a href="{% url 'task_list' %}"><i class="fa-solid fa-rotate-left">Annuler</i></a>
+</form>

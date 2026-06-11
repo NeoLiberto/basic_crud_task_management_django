@@ -1,0 +1,54 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container{
+    margin: 0 auto;
+    padding: 2rem 6rem;
+    height: 80vh;
+    display: flex;
+    background-color: lightgrey;
+    width: 800px;
+    align-items: center;
+    justify-content: center;
+}
+
+.my_form{
+    display: flex;
+    flex-direction: column;
+    padding: 12px 24px;
+    justify-content: space-around;
+    
+}
+
+.my_form input{
+    width: 250px;
+    height: 30px;
+    border: none;
+    border-radius: 8px;
+    padding: 4px 8px;
+    margin-bottom: 12px;
+}
+
+label{
+    margin-bottom: 8px;
+}
+
+.btn{
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    color: green;
+}
+.btn-primary{
+    color: red;
+}

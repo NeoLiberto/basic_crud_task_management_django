@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description">
+        <meta name="keywords">
+        <title>{% block title %}Todo{% endblock title %}</title>
+        {% block extra_css %}
+        {% endblock extra_css %}
+        <link rel="stylesheet" href="{% static 'task/css/base.css' %}">
+        <link rel="stylesheet"
+              href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <h2 class="header__title">Bonjour bienvenue</h2>
+                <p class="hearder__content">Votre tache</p>
+            </div>
+            <div class="navbar">
+                <div class="nav-content">
+                    <div class="search">
+                        <input type="search" class="search_bar" placeholder="recherche">
+                        <button class="btn">search</button>
+                    </div>
+                    <a href="{% url 'add_task' %}" class="btn btn-primary"><i class="fa-solid fa-plus"></i></a>
+                </div>
+            </div>
+            <main>
+                {% block main %}
+                {% endblock main %}
+            </main>
+        </div>
+        <script src="{% static 'task/js/base.js' %}"></script>
+    </body>
+</html>

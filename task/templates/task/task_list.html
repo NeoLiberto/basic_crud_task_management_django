@@ -1,0 +1,20 @@
+{% extends "task/base.html" %}
+{% block extra_css %}
+    <link rel="stylesheet" href="task/css/task_list.css">
+{% endblock extra_css %}
+{% block main %}
+    {% if task_list %}
+        <ul>
+            {% for task in task_list %}
+                <li class="task-item">
+                    <input type="checkbox">
+                    <span>{{ task.name }}</span>
+                    <a href="{% url 'task_update' task.id %}"><i class="fa-solid fa-pen-to-square"></i></a>
+                    <a href="{% url 'task_delete' task.id %}"><i class="fa-solid fa-trash"></i></a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        {{ message }}
+    {% endif %}
+{% endblock main %}
